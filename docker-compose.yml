@@ -1,0 +1,24 @@
+version: "3.8"
+
+services:
+  agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: devassistant-core
+    ports:
+      - "7860:7860"
+    env_file:
+      - .env
+    volumes:
+      # Папка workspace пробрасывается на хост для просмотра результатов
+      - ./workspace:/app/workspace
+      # Лог-файл тоже пробрасывается на хост
+      - ./agent.log:/app/agent.log
+    restart: unless-stopped
+    # Ограничения ресурсов (безопасность, Блок 4)
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: "1.0"
